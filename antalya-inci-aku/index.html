@@ -622,6 +622,47 @@ section{padding:82px 0}
 .ftr-btm{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;
   gap:12px;flex-wrap:wrap;color:var(--mut2);font-size:.84rem}
 
+/* ---------- tasarım imzası (Web4Medya) ----------
+   Rozetin tamamı değil, YALNIZCA marka adı bağlantı. Rozet, içindeki
+   bağlantıya gezinildiğinde :has() ile birlikte kalkıyor.
+   ⚠️ Marka mavisi #0B57D0 bu lacivert zeminde okunmuyor → --w4-mavi. */
+.w4{--w4-mavi:#4D90FF;position:relative;display:flex;justify-content:center;padding:0 0 4px}
+.w4::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:min(380px,66%);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent)}
+.w4-bag{position:relative;overflow:hidden;isolation:isolate;
+  display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 20px;
+  border-radius:999px;line-height:1;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease,background .35s ease}
+.w4-bag:has(.w4-ad:hover),.w4-bag:has(.w4-ad:focus-visible){
+  transform:translateY(-2px);border-color:rgba(77,144,255,.45);
+  background:linear-gradient(180deg,rgba(77,144,255,.14),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 10px 26px rgba(11,87,208,.30)}
+.w4-bag::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);
+  transform:translateX(-130%)}
+.w4-bag:has(.w4-ad:hover)::after{animation:w4Siyrik .9s cubic-bezier(.3,.7,.3,1)}
+@keyframes w4Siyrik{to{transform:translateX(130%)}}
+.w4-etiket{font-family:var(--mono);font-size:.7rem;font-weight:800;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--mut2);transition:color .35s ease}
+.w4-etiket::after{content:":";margin-left:2px;opacity:.55}
+.w4-bag:has(.w4-ad:hover) .w4-etiket{color:var(--mut)}
+.w4-ad{position:relative;font-size:.95rem;font-weight:800;color:#fff;white-space:nowrap}
+.w4-ad:hover,.w4-ad:focus-visible{color:#fff}
+.w4-ad:focus-visible{outline:2px solid var(--w4-mavi);outline-offset:4px;border-radius:4px}
+.w4-ad::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--w4-mavi),transparent);
+  transform:scaleX(0);transition:transform .35s ease}
+.w4-ad:hover::after{transform:scaleX(1)}
+.w4-d{color:var(--w4-mavi);text-shadow:0 0 14px rgba(77,144,255,.55);transition:text-shadow .35s ease}
+.w4-ad:hover .w4-d{text-shadow:0 0 20px rgba(77,144,255,.9)}
+@media(max-width:480px){
+  .w4-bag{gap:8px;padding:11px 16px;flex-wrap:wrap;justify-content:center;text-align:center}
+}
+
 /* ---------- çevrimiçi bildirimi (%50'de belirir) ---------- */
 .avail{
   position:fixed;left:20px;bottom:20px;z-index:85;max-width:370px;
@@ -1058,6 +1099,17 @@ section{padding:82px 0}
     <div class="ftr-btm">
       <span>© <span id="yil">2026</span> Akü Servisim — Antalya. Tüm hakları saklıdır.</span>
       <span>7/24 açık · 0542 837 54 85</span>
+    </div>
+
+    <!-- Web4Medya tasarım imzası. Bağlantı YALNIZCA marka adını sarar;
+         "Web Tasarım:" etiketi <a> dışında kalır — site geneli anahtar
+         kelimeli tasarımcı linki Google'ın link şeması tarifine giriyor. -->
+    <div class="w4">
+      <div class="w4-bag">
+        <span class="w4-etiket">Web Tasarım</span>
+        <a class="w4-ad" href="https://www.web4medya.com/" target="_blank" rel="noopener"
+           title="Web4Medya — web tasarım ve Google Ads">Web<span class="w4-d">4</span>Medya</a>
+      </div>
     </div>
   </div>
 </footer>
